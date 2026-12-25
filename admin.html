@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إدارة متجر المجد</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080B">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080B;--surface:#0F1218;--surface2:#151922;--line:rgba(255,255,255,.09);--ink:#F7F4EC;--muted:#98A2B3;--gold:#E8C16A;--gold-ink:#171307;--ok:#4ADE80;--bad:#FF7A9C}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(232,193,106,.10),transparent 60%),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tajawal,system-ui,sans-serif;font-size:15px;line-height:1.7;min-height:100dvh}
+h1,h2,h3{font-family:Tajawal,sans-serif;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+header .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(160deg,#1C1912,#0B0B0F);border:1px solid rgba(232,193,106,.35);display:grid;place-items:center}
+header b{font-size:18px;font-family:Tajawal,sans-serif}
+header small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 5px}
+input,textarea,select{width:100%;background:#0B0E13;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink);font:inherit;font-size:14px;outline:0}
+input:focus,textarea:focus,select:focus{border-color:rgba(232,193,106,.5)}
+textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px}
+.btn{background:var(--gold);color:var(--gold-ink)}
+.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
+.danger{background:rgba(255,122,156,.12);color:var(--bad);border:1px solid rgba(255,122,156,.3)}
+.item{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:#000}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:14px}
+.item .t span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:10.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.on{color:var(--ok);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+.tag.off{color:var(--bad);border-color:rgba(255,122,156,.3);background:rgba(255,122,156,.08)}
+.gate{max-width:380px;margin:14vh auto;text-align:center}
+.gate input{margin:14px 0;text-align:center;letter-spacing:.2em}
+.hint{color:var(--muted);font-size:12px;line-height:1.8}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+#toast{position:fixed;inset:auto 50% 24px auto;transform:translateX(50%) translateY(12px);background:#F7F4EC;color:#0A0B0F;font-size:12.5px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s}
+#toast.on{opacity:1;transform:translateX(50%)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 19V6l8 7 8-7v13" stroke="#E8C16A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><b>لوحة إدارة المتجر</b><small>MJD STORE ADMIN</small></div>
+    <div style="flex:1"></div>
+    <a href="index.html" style="color:var(--muted);font-size:12.5px;text-decoration:none">المتجر ↗</a>
+  </header>
+
+  <div id="gate" class="gate card">
+    <h2 style="font-size:20px;margin-bottom:6px">كلمة السر</h2>
+    <p class="hint">اللوحة دي بتعدّل ملف <code>apps.json</code> اللي المتجر بيقرأ منه.<br>بعد أي تعديل: نزّل الملف وارفعه على GitHub في مكانه.</p>
+    <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password">
+    <button class="btn" id="enter" style="width:100%">دخول</button>
+    <p class="hint" id="pwerr" style="color:var(--bad)"></p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 style="font-size:17px">التطبيقات (<span id="count">0</span>)</h3>
+        <div style="flex:1"></div>
+        <button class="ghost" id="addBtn">+ تطبيق جديد</button>
+        <button class="btn" id="saveBtn">تنزيل apps.json</button>
+      </div>
+      <div id="list" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card hide" id="form">
+      <h3 style="font-size:16px;margin-bottom:8px" id="formTitle">تطبيق جديد</h3>
+      <div class="row2">
+        <div><label>الاسم الظاهر</label><input id="f_name" placeholder="مثال: MJD راديو"></div>
+        <div><label>المعرّف (حروف إنجليزي وشرطات)</label><input id="f_slug" placeholder="mjd-radio"></div>
+      </div>
+      <div class="row2">
+        <div><label>الوصف القصير (٤–٦ كلمات)</label><input id="f_tag" placeholder="راديو كل دول العالم"></div>
+        <div><label>الفئة</label>
+          <select id="f_cat"><option>تمريض</option><option>دين</option><option>ترفيه</option><option>أدوات</option><option>تجارة</option></select>
+        </div>
+      </div>
+      <label>الوصف الكامل (فقرة أو فقرتين، سطر لكل فقرة)</label>
+      <textarea id="f_about" placeholder="عن التطبيق..."></textarea>
+      <div class="row3">
+        <div><label>الحجم</label><input id="f_size" placeholder="422 ك.ب"></div>
+        <div><label>الإصدار</label><input id="f_ver" placeholder="1.0"></div>
+        <div><label>عدد الصور</label><input id="f_shots" type="number" min="0" max="6" value="0"></div>
+      </div>
+      <div class="row2">
+        <div><label>ملف APK (اسم في الإصدار أو لينك كامل)</label><input id="f_apk" placeholder="mjd-radio-1.0.apk"></div>
+        <div><label>الأيقونة (اسم في icons/ أو لينك)</label><input id="f_icon" placeholder="mjd-radio"></div>
+      </div>
+      <div class="row2">
+        <div><label>اللون الأساسي</label><input id="f_acc" value="#E8C16A"></div>
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-bottom:6px">
+          <label style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" id="f_live" checked style="width:auto"> جاهز للتنزيل</label>
+          <label style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" id="f_feat" style="width:auto"> في الهيرو</label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn" id="saveItem">حفظ التطبيق</button>
+        <button class="ghost" id="cancelItem">إلغاء</button>
+      </div>
+      <p class="hint" style="margin-top:10px">لو الأيقونة ملف جديد: ارفعه في مجلد <code>icons/</code> بنفس الاسم اللي كتبته، والصورة تكون 512×512.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:8px">إزاي التغيير يظهر للناس</h3>
+      <p class="hint">١. عدّل هنا واضغط «تنزيل apps.json».<br>
+      ٢. افتح ريبو <code>almajd2030/mjd-store</code> ← ملف <code>apps.json</code> ← ✏️ ← الصق المحتوى ← Commit.<br>
+      ٣. المتجر بيقرأ الملف على طول، فالتغيير بيظهر في ثانية من غير ما تلمس كود.</p>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const PASS = 'mjd2030';           // gate only — التغيير الحقيقي محتاج وصول للريبو
+const $ = id => document.getElementById(id);
+let DATA = {version:1, updated:'', apps:[]};
+let editing = -1;
+
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove('on'),2000); }
+const iconSrc = s => (s.icon||'').startsWith('http') || (s.icon||'').startsWith('data:') ? s.icon : 'icons/' + (s.icon||s.slug) + '.png';
+
+$('enter').onclick = () => {
+  if ($('pw').value.trim() === PASS) { $('gate').classList.add('hide'); $('app').classList.remove('hide'); load(); }
+  else { $('pwerr').textContent = 'كلمة السر غلط'; }
+};
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('enter').click(); });
+
+function load(){
+  fetch('apps.json?t=' + Date.now(), {cache:'no-store'})
+    .then(r => r.json())
+    .then(d => { DATA = d; renderList(); })
+    .catch(() => { $('list').innerHTML = '<p class="bad">مش قادر أقرأ apps.json</p>'; });
+}
+
+function renderList(){
+  $('count').textContent = DATA.apps.length;
+  $('list').innerHTML = DATA.apps.map((a,i) => `
+    <div class="item">
+      <img src="${iconSrc(a)}" alt="" onerror="this.style.opacity=.2">
+      <div class="t"><b>${a.name}</b><span>${a.slug} · ${a.cat} · ${a.size||'—'} · ${a.apk||a.slug+'-1.0.apk'}</span></div>
+      <span class="tag ${a.live?'on':'off'}">${a.live?'ظاهر':'مخفي'}</span>
+      <button class="ghost" data-edit="${i}" style="padding:7px 12px;font-size:12px">تعديل</button>
+      <button class="ghost" data-hide="${i}" style="padding:7px 12px;font-size:12px">${a.live?'إخفاء':'إظهار'}</button>
+      <button class="danger" data-del="${i}" style="padding:7px 12px;font-size:12px">حذف</button>
+    </div>`).join('');
+}
+
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.edit) openForm(+b.dataset.edit);
+  if (b.dataset.hide) { const a = DATA.apps[+b.dataset.hide]; a.live = !a.live; renderList(); toast(a.live?'هيتعرض بعد الرفع':'هيتخفي بعد الرفع'); }
+  if (b.dataset.del) { if (confirm('تحذف ' + DATA.apps[+b.dataset.del].name + '؟')) { DATA.apps.splice(+b.dataset.del,1); renderList(); } }
+});
+
+$('addBtn').onclick = () => openForm(-1);
+$('cancelItem').onclick = () => $('form').classList.add('hide');
+
+function openForm(i){
+  editing = i;
+  const a = i >= 0 ? DATA.apps[i] : {name:'',slug:'',tag:'',cat:'أدوات',about:[],size:'',ver:'1.0',shots:0,apk:'',icon:'',acc:'#E8C16A',live:true,featured:false};
+  $('formTitle').textContent = i >= 0 ? 'تعديل: ' + a.name : 'تطبيق جديد';
+  $('f_name').value = a.name||''; $('f_slug').value = a.slug||''; $('f_tag').value = a.tag||'';
+  $('f_cat').value = a.cat||'أدوات'; $('f_about').value = (a.about||[]).join('\n');
+  $('f_size').value = a.size||''; $('f_ver').value = a.ver||'1.0'; $('f_shots').value = a.shots||0;
+  $('f_apk').value = a.apk||''; $('f_icon').value = a.icon||''; $('f_acc').value = a.acc||'#E8C16A';
+  $('f_live').checked = a.live !== false; $('f_feat').checked = !!a.featured;
+  $('form').classList.remove('hide');
+  $('form').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+$('saveItem').onclick = () => {
+  const slug = ($('f_slug').value.trim() || $('f_name').value.trim().toLowerCase().replace(/\s+/g,'-'));
+  if (!$('f_name').value.trim() || !slug) { toast('الاسم والمعرّف مطلوبين'); return; }
+  const item = {
+    slug,
+    name: $('f_name').value.trim(),
+    tag: $('f_tag').value.trim(),
+    cat: $('f_cat').value,
+    c1: '#1B1B22', c2: '#0A0A0F',
+    acc: $('f_acc').value,
+    icon: $('f_icon').value.trim() || slug,
+    size: $('f_size').value.trim(),
+    ver: $('f_ver').value.trim() || '1.0',
+    shots: +$('f_shots').value || 0,
+    live: $('f_live').checked,
+    about: $('f_about').value.split('\n').map(x=>x.trim()).filter(Boolean)
+  };
+  const apk = $('f_apk').value.trim();
+  if (apk) item.apk = apk;
+  if ($('f_feat').checked) item.featured = true;
+  if (editing >= 0) DATA.apps[editing] = item; else DATA.apps.unshift(item);
+  DATA.updated = new Date().toISOString();
+  renderList(); $('form').classList.add('hide'); toast('اتحفظ في اللوحة — نزّل الملف وارفعه');
+};
+
+$('saveBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(DATA, null, 1)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'apps.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast('اتنزّل apps.json — ارفعه على GitHub');
+};
+</script>
+</body>
+</html>
