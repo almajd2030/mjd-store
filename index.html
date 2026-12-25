@@ -47,6 +47,7 @@ img{display:block;max-width:100%}
 .hide{display:none!important}
 
 /* ---------- header ---------- */
+body.app header.top{display:none}
 header.top{
   position:sticky;top:0;z-index:60;
   padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
@@ -226,7 +227,7 @@ section.block{padding:18px 0 6px}
 .page{animation:enter .38s var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .app-hero{
-  position:relative;margin:0 0 -22px;padding:0 16px 40px;
+  position:relative;margin:0 0 -22px;padding:calc(6px + env(safe-area-inset-top,0px)) 16px 40px;
   border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate;
 }
 .app-hero::before{
@@ -244,9 +245,10 @@ section.block{padding:18px 0 6px}
   width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)
 }
-.app-head{display:flex;gap:16px;align-items:flex-start}
+.app-head{display:flex;gap:16px;align-items:center}
+.app-head>div{flex:1;min-width:0}
 .app-head img{width:88px;height:88px;border-radius:24px;box-shadow:0 20px 50px -18px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1)}
-.app-head h1{font-size:27px;margin:0 0 4px;font-weight:900;line-height:1.1}
+.app-head h1{font-size:30px;margin:0 0 4px;font-weight:900;line-height:1.05}
 .app-head .tag{color:rgba(255,255,255,.7);font-size:13.5px;margin:0}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .meta span{
@@ -611,6 +613,7 @@ function listHTML(title, items, sub){
 function render(){
   const h = location.hash || '#/';
   window.scrollTo({top:0,behavior:'instant'});
+  document.body.classList.toggle('app', h.startsWith('#/app/'));
   if(h.startsWith('#/app/')){
     const a = APPS.find(x=>x.slug===h.slice(6));
     if(!a){ location.hash='#/'; return; }
@@ -640,14 +643,15 @@ function initHome(){
   if(rail && dots){
     const cards = [...rail.children];
     rail.addEventListener('scroll', ()=>{
-      const i = Math.round(rail.scrollLeft / (cards[0].offsetWidth + 14));
+      const i = Math.abs(Math.round(rail.scrollLeft / step()));
       [...dots.children].forEach((d,k)=>d.classList.toggle('on', k===i));
     }, {passive:true});
+    let idx = 0;
+    const step = ()=> cards[0].offsetWidth + 14;
     let timer = setInterval(()=>{
-      if(document.hidden) return;
-      const i = Math.round(rail.scrollLeft / (cards[0].offsetWidth + 14));
-      const next = (i+1) % cards.length;
-      rail.scrollTo({left: next*(cards[0].offsetWidth+14), behavior:'smooth'});
+      if(document.hidden || document.querySelector('.searchwrap.on')) return;
+      idx = (idx + 1) % cards.length;
+      rail.scrollTo({left: idx*step()*(document.dir==='rtl'?-1:1), behavior:'smooth'});
     }, 6500);
     rail.addEventListener('pointerdown', ()=>clearInterval(timer), {once:true});
   }
@@ -700,7 +704,7 @@ let deferredPrompt = null;
 addEventListener('beforeinstallprompt', e=>{
   e.preventDefault(); deferredPrompt = e;
   if(!localStorage.getItem('mjd-install-off')){
-    document.getElementById('installBanner').classList.add('on');
+    setTimeout(()=>document.getElementById('installBanner').classList.add('on'), 9000);
   }
 });
 document.getElementById('installYes').onclick = async ()=>{
