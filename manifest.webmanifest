@@ -1,0 +1,20 @@
+{
+  "name": "متجر المجد — MJD Store",
+  "short_name": "المجد ستور",
+  "description": "كل تطبيقات مؤسسة المجد للتدريب في مكان واحد: نزّل التطبيق اللي تحبه في ثانية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07080B",
+  "theme_color": "#07080B",
+  "categories": ["shopping", "productivity", "education"],
+  "icons": [
+    { "src": "icons/store-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/store.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/store.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
