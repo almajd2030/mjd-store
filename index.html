@@ -777,9 +777,9 @@ const RUN_URL = {
   "xstore":"https://files.instinct.com/uh2osxojw72k-x-store-kids-clothing-store"
 };
 /* تطبيقات بتمنع إنها تتحمّل جوه إطار — بتفتح جوه التطبيق نفسه بنفس الشاشة */
-const RUN_TOP = { "xstore":1, "mjd-store":1 };
+const RUN_TOP = { "xstore":1 };
 /* يا مجد تطبيق أوفلاين — مفيش نسخة ويب، فبيفتح صفحة التفاصيل بتاعته */
-const RUN_NONE = { "yamagd":1 };
+const RUN_NONE = { "yamagd":1, "mjd-store":1 };
 
 const RUNNER = document.createElement('div');
 RUNNER.id = 'mjdRun';
@@ -798,7 +798,7 @@ let runOpen = false, runPushed = false;
 function runTitle(t){ document.title = t; }
 
 function openRun(slug){
-  const a = (window.APPS||[]).find(x=>x.slug===slug) || {name:slug, tag:'', icon:'mjd-store'};
+  const a = APPS.find(x=>x.slug===slug) || {name:slug, tag:'', icon:'mjd-store'};
   const url = RUN_URL[slug];
   if(!url){ location.hash = '#/app/' + slug; return; }
   if(RUN_TOP[slug]){ location.href = url; return; }
@@ -832,7 +832,7 @@ document.addEventListener('click', e=>{
   const dl = e.target.closest('[data-dl]');
   if(dl){
     e.preventDefault(); e.stopPropagation();
-    const a = (window.APPS||[]).find(x=>x.slug===dl.dataset.dl);
+    const a = APPS.find(x=>x.slug===dl.dataset.dl);
     if(a){ const f = a.apk || (a.slug + '-1.0.apk'); location.href = 'https://github.com/almajd2030/mjd-store/releases/download/v1.1/' + f; }
     return;
   }
