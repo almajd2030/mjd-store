@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T16:58:44Z",
+ "updated": "2027-01-01T17:05:00Z",
  "apps": [
   {
    "slug": "mjd-store",
@@ -10,7 +10,7 @@
    "c1": "#2A2418",
    "c2": "#0B0A07",
    "acc": "#E8C16A",
-   "icon": "mjd-store",
+   "icon": "store-brand",
    "size": "73 ك.ب",
    "ver": "1.0",
    "shots": 0,
