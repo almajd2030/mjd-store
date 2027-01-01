@@ -18,19 +18,19 @@
   ],
   "icons": [
     {
-      "src": "icons/store-192.png",
+      "src": "icons/store-brand-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/store.png",
+      "src": "icons/store-brand.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/store.png",
+      "src": "icons/store-brand.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
