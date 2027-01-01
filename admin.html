@@ -14,7 +14,8 @@ body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(232,193,106,.
 h1,h2,h3{font-family:Tajawal,sans-serif;margin:0}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 header{display:flex;align-items:center;gap:12px;padding:14px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
-header .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(160deg,#1C1912,#0B0B0F);border:1px solid rgba(232,193,106,.35);display:grid;place-items:center}
+header .mark{width:38px;height:38px;border-radius:12px;background:#160F0B;border:1px solid rgba(197,137,89,.55);display:grid;place-items:center;overflow:hidden}
+header .mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 header b{font-size:18px;font-family:Tajawal,sans-serif}
 header small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em}
 .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
@@ -49,7 +50,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px
 <body>
 <div class="wrap">
   <header>
-    <div class="mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 19V6l8 7 8-7v13" stroke="#E8C16A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mark"><img src="icons/store.png" alt="متجر المجد"></div>
     <div><b>لوحة إدارة المتجر</b><small>MJD STORE ADMIN</small></div>
     <div style="flex:1"></div>
     <a href="index.html" style="color:var(--muted);font-size:12.5px;text-decoration:none">المتجر ↗</a>
@@ -83,7 +84,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px
       <div class="row2">
         <div><label>الوصف القصير (٤–٦ كلمات)</label><input id="f_tag" placeholder="راديو كل دول العالم"></div>
         <div><label>الفئة</label>
-          <select id="f_cat"><option>تمريض</option><option>دين</option><option>ترفيه</option><option>أدوات</option><option>تجارة</option></select>
+          <select id="f_cat"><option>تمريض</option><option>قانون</option><option>دين</option><option>ترفيه</option><option>أدوات</option><option>تجارة</option></select>
         </div>
       </div>
       <label>الوصف الكامل (فقرة أو فقرتين، سطر لكل فقرة)</label>

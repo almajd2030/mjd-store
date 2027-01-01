@@ -11,10 +11,29 @@
   "orientation": "portrait",
   "background_color": "#07080B",
   "theme_color": "#07080B",
-  "categories": ["shopping", "productivity", "education"],
+  "categories": [
+    "shopping",
+    "productivity",
+    "education"
+  ],
   "icons": [
-    { "src": "icons/store-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/store.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/store.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/store-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/store.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/store.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

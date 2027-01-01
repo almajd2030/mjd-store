@@ -61,12 +61,12 @@ header.top.scrolled{border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .brand .mark{
   width:38px;height:38px;border-radius:12px;
-  background:linear-gradient(160deg,#1C1912,#0B0B0F);
-  border:1px solid rgba(232,193,106,.35);
+  background:#160F0B;
+  border:1px solid rgba(197,137,89,.55);overflow:hidden;
   display:grid;place-items:center;
   box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 8px 20px -10px rgba(232,193,106,.5);
 }
-.brand .mark svg{width:22px;height:22px}
+.brand .mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .brand b{font-family:"Tajawal",sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em;display:block;line-height:1}
 .brand span{font-size:10.5px;color:var(--muted);letter-spacing:.14em;display:block;margin-top:3px}
 .spacer{flex:1}
@@ -344,9 +344,7 @@ footer .soon-note b{color:var(--gold)}
 
 <header class="top" id="top">
   <div class="brand">
-    <div class="mark">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V6l8 7 8-7v13" stroke="#E8C16A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
+    <div class="mark"><img src="icons/store.png" alt="متجر المجد"></div>
     <div>
       <b>المجد</b>
       <span>ستور</span>
@@ -390,52 +388,437 @@ const BASE = location.pathname.replace(/index\.html$/,'');
 const ICON = s => /^(https?:|data:)/.test(s||'') ? s : `icons/${s}.png`;
 const SHOT = (s,i) => `shots/${s}-${i}.jpg`;
 const FILE = a => a.apk || (a.slug + '-1.0.apk');
-const APK  = a => `https://github.com/almajd2030/mjd-store/releases/download/v1.1/${FILE(a)}`;
+const APK = a => { const f = FILE(a); return /^https?:\/\//.test(f) ? f : `https://github.com/almajd2030/mjd-store/releases/download/v1.1/${f}`; };
 
 let APPS = [
-  {slug:"mjd-store", name:"متجر المجد", tag:"كل تطبيقاتنا في مكان واحد", cat:"أدوات", c1:"#2A2418", c2:"#0B0A07", acc:"#E8C16A", icon:"mjd-store", size:"73 ك.ب", ver:"1.0", shots:0, live:true, featured:true,
-   about:["المتجر اللي انت فيه دلوقتي — نزّله على موبايلك ويفتح زي أي تطبيق من الشاشة الرئيسية.","جواه كل تطبيقات المجد: نزّل أي تطبيق بضغطة، وكل جديد بيظهر هنا أول ما ينزل."]},
-  {slug:"mjd-spa", name:"MJD SPA", tag:"مستحضرات تجميل ومستلزمات صالونات", cat:"تجارة", c1:"#3B4A1C", c2:"#0E1208", acc:"#C6D46E", icon:"mjd-spa", size:"422 ك.ب", ver:"1.0", shots:2, live:true, featured:true,
-   about:["منتجات العناية بأسعار السوق العماني، بأحجام لكل منتج وسعر لكل حجم. توصيل لكل عُمان، وطلب من غير حساب.", "الطلب بيتم من غير حساب: تختار، تدخل بياناتك، وتستلم. واللوحة بتخليك تبدّل سعر أو تضيف صنف في ثانية."]},
-  {slug:"mjd-book", name:"MJD BOOK", tag:"مجتمع طلبة مركز المجد", cat:"تمريض", c1:"#245A4E", c2:"#0A1512", acc:"#5FBF9F", icon:"mjd-book", size:"1.6 م.ب", ver:"2.1", shots:1, live:true, featured:true, apk:"mjd-book-2.1.apk",
-   about:["مجتمع واحد لكل طلبة المركز: منشورات وإعلانات، وكورسات مقسّمة على التخصصات — التمريض، اللغات، الـAI، وفن الريزون.", "كل كورس فيه ملفاته ومنشوراته، والكتاب المصوّر للمراجعة موجود جوه كورسات التمريض."]},
-  {slug:"mjd-islam", name:"الإسلام مع المجد", tag:"قرآن وأذكار ومواقيت صلاة", cat:"دين", c1:"#1C5A3C", c2:"#08150E", acc:"#4FD79A", icon:"mjd-islam", size:"57 ك.ب", ver:"1.0", shots:2, live:true, featured:true,
-   about:["المصحف كامل، تلاوات بأصوات مختارة، مواقيت الصلاة على موقعك، وأذكار الصباح والمساء.", "وفيه وضع التسميع اللي بيسمعك وانت بتراجع، وجزء للأحاديث."]},
-  {slug:"wanis", name:"ونيس", tag:"رفيق هادي ليومك", cat:"أدوات", c1:"#0F3D33", c2:"#04090B", acc:"#7BE8C2", icon:"wanis", size:"141 ك.ب", ver:"1.0", shots:1, live:true, featured:true,
-   about:["مش تطبيق كلام عن الصحة النفسية — ست شاشات بتستخدمها بإيدك: سؤال عن اللي مضايقك، تمرين تنفّس بمؤقت وصوت، وخط زمني للي بتحسّه.", "مفيش تسجيل ولا إيميل ولا بيانات بتطلع من موبايلك، وأرقام الطوارئ جوه التطبيق."]},
-  {slug:"mjd-radio", name:"MJD راديو", tag:"راديو كل دول العالم", cat:"ترفيه", c1:"#1B2A5A", c2:"#0A0C18", acc:"#7FA6FF", icon:"mjd-radio", size:"133 ك.ب", ver:"1.0", shots:2, live:true,
-   about:["راديو بيجمع محطات كل دول العالم في مكان واحد، مقسّمة بالدولة وبعدد المحطات.", "فيه خريطة بتتنقل منها، ومفضلة، ومؤقت نوم، والتطبيق بيفضل شغال وانت بتستخدم غيره."]},
-  {slug:"mjd-tv", name:"تليفزيون المجد", tag:"قنوات العالم في جيبك", cat:"ترفيه", c1:"#4A1F1A", c2:"#14090A", acc:"#FF8A6B", icon:"mjd-tv", size:"57 ك.ب", ver:"1.0", shots:2, live:true,
-   about:["قنوات العالم كلها — عربية وأجنبية — مقسّمة بالدولة، وكل قناة متجرّبة قبل ما تتحط.", "بتتنقل بين القنوات زي التليفزيون، والتطبيق بيفتح على آخر قناة كنت عليها. ملاحظة: الصوت بيشتغل والتطبيق قدامك بس — مفيش تشغيل في الخلفية."]},
-  {slug:"mjd-up", name:"MJD Up", tag:"رسائل ومكالمات بلا حدود", cat:"أدوات", c1:"#3B2A8C", c2:"#0A0A18", acc:"#9C8CFF", icon:"mjd-up", size:"65 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["رسائل ومكالمات صوت وفيديو بين أي شبكتين وأي بلدين، من غير ما تحتاج نفس الواي فاي.", "جروبات، ودعوة بالرقم، وإشعارات فيها زرار رد ورفض من غير ما تفتح التطبيق."]},
-  {slug:"mjd-rajli", name:"MJD راجعلي", tag:"أكواد خصم وعروض", cat:"تجارة", c1:"#4A1A22", c2:"#12070A", acc:"#FF7A9C", icon:"mjd-rajli", size:"422 ك.ب", ver:"1.0", shots:2, live:true,
-   about:["كل كود خصم بيتجرّب قبل ما ينزل على المنصة، فمش هتضيّع وقتك في كود مش شغال.", "عروض بدول ولغات مختلفة، وبحث بالمتجر اللي بتشتري منه."]},
-  {slug:"mjd-menu", name:"MJD MENU", tag:"منيو إلكتروني بكود QR", cat:"تجارة", c1:"#4A0F22", c2:"#13060A", acc:"#FF5C8A", icon:"mjd-menu", size:"422 ك.ب", ver:"1.0", shots:2, live:true,
-   about:["بدل المنيو الورقي: كود QR واحد على كل ترابيزة، والعميل بيشوف المنيو بألوان المطعم.", "تبدّل صنف أو سعر أو تضيف عرض، والتغيير بيظهر على طول من غير طباعة ولا تطبيق جديد."]},
-  {slug:"mjd-trendup", name:"MJD Trend Up", tag:"دروبشيبينج متعدد الأسواق", cat:"تجارة", c1:"#123B2A", c2:"#05100A", acc:"#4ADE80", icon:"mjd-trendup", size:"422 ك.ب", ver:"1.0", shots:2, live:true,
-   about:["بتختار من كتالوج منتجات جاهز، بتحدّد سعر البيع بتاعك، والمنصة بتتولى الطلب والتوصيل.", "أدوار مختلفة للتاجر والمورد والإدارة، وأسواق بدول متعددة."]},
-  {slug:"yamagd", name:"يا مجد", tag:"مساعد صوتي في عربيتك", cat:"أدوات", c1:"#2A2350", c2:"#0A0814", acc:"#A78BFA", icon:"yamagd", size:"6.4 م.ب", ver:"1.0", shots:0, live:true,
-   about:["مساعد بيسمع كلامك بالعربي ويرد عليك بالصوت، وشغال أوفلاين على شاشة العربية.", "ينفّذ: اتصل بـ، ابعت واتساب لـ، وديني مكان، شغّل موسيقى، افتح تطبيق."]},
-  {slug:"xstore", name:"X Store", tag:"متجر ملابس أطفال", cat:"تجارة", c1:"#4A3413", c2:"#120C05", acc:"#FBBF24", icon:"xstore", size:"422 ك.ب", ver:"1.0", shots:0, live:true,
-   about:["متجر لمحل ملابس أطفال: أطقم مصوّرة، دليل مقاسات، وأسعار واضحة.", "الطلب بيوصل للمحل ويكمّل على واتساب — من غير حساب ولا تسجيل."]},
-  {slug:"mjd-wa3y", name:"MJD وعي", tag:"منصة وعي للصحة النفسية", cat:"أدوات", c1:"#1D3B4A", c2:"#070F14", acc:"#6FD3E8", icon:"mjd-wa3y", size:"422 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["منصة للصحة النفسية: محتوى، جلسات، وأدوات بتساعدك تفهم اللي جواك.", "التطبيق بيحمّل المنصة من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."]},
-  {slug:"mjd-nafsiaty", name:"MJD نفسيتي", tag:"جلسات ومساحة آمنة", cat:"أدوات", c1:"#2B1D4A", c2:"#0B0714", acc:"#B79CFF", icon:"mjd-nafsiaty", size:"422 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["منصة نفسيتي: مساحة آمنة للكلام، ومواعيد جلسات، ومحتوى بيساعدك تكمل.", "التطبيق بيحمّل المنصة من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."]},
-  {slug:"mjd-ibdaat", name:"MJD إبداعات", tag:"منصة تدريب إلكتروني", cat:"أدوات", c1:"#123A4A", c2:"#05121A", acc:"#4FC3F7", icon:"mjd-ibdaat", size:"422 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["منصة تدريب إلكتروني في سلطنة عُمان: كورسات ومسارات وشهادات.", "التطبيق بيحمّل المنصة من النت، فأي تحديث في الكورسات بيظهر من غير نسخة جديدة."]},
-  {slug:"mjd-siteslaw", name:"MJD SITES — LAW", tag:"موقع مكتب محاماة", cat:"تجارة", c1:"#3A2A1A", c2:"#120C06", acc:"#D9B26A", icon:"mjd-siteslaw", size:"422 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["موقع مكتب الراية للمحاماة والاستشارات القانونية — مسقط، سلطنة عُمان، جوه تطبيق.", "التطبيق بيحمّل الموقع من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."]},
-  {slug:"mjd-sitesedu", name:"MJD SITES — EDU", tag:"موقع مركز تعليمي", cat:"تجارة", c1:"#1A3A2A", c2:"#06120C", acc:"#7FD9A6", icon:"mjd-sitesedu", size:"422 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["موقع مركز أفق للاستشارات التعليمية — القرم، مسقط، جوه تطبيق.", "التطبيق بيحمّل الموقع من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."]},
-  {slug:"mjd-sitesclinic", name:"MJD SITES — CLINIC", tag:"موقع عيادة طبية", cat:"تجارة", c1:"#1A2A3A", c2:"#060C12", acc:"#7FB8D9", icon:"mjd-sitesclinic", size:"422 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["موقع عيادة ديمة الطبية — الحيل، مسقط، جوه تطبيق.", "التطبيق بيحمّل الموقع من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."]},
-  {slug:"mjd-horeca", name:"MJD HORECA", tag:"دليل موردي المطاعم", cat:"تجارة", c1:"#3A1A2A", c2:"#120610", acc:"#F08AB0", icon:"mjd-horeca", size:"422 ك.ب", ver:"1.0", shots:1, live:true,
-   about:["دليل موردي المطاعم والكافيهات في عُمان: موردين، فئات، وأرقام تواصل.", "التطبيق بيحمّل الدليل من النت، فأي تحديث بيظهر من غير نسخة جديدة."]}
+  {
+    "slug": "mjd-store",
+    "name": "متجر المجد",
+    "tag": "كل تطبيقاتنا في مكان واحد",
+    "cat": "أدوات",
+    "c1": "#2A2418",
+    "c2": "#0B0A07",
+    "acc": "#E8C16A",
+    "icon": "mjd-store",
+    "size": "73 ك.ب",
+    "ver": "1.0",
+    "shots": 0,
+    "live": true,
+    "featured": true,
+    "about": [
+      "المتجر اللي انت فيه دلوقتي — نزّله على موبايلك ويفتح زي أي تطبيق من الشاشة الرئيسية.",
+      "جواه كل تطبيقات المجد: نزّل أي تطبيق بضغطة، وكل جديد بيظهر هنا أول ما ينزل."
+    ]
+  },
+  {
+    "slug": "mjd-terms",
+    "name": "مصطلحات المجد",
+    "tag": "راجع مصطلحات التمريض بطرق تفاعلية",
+    "cat": "تمريض",
+    "c1": "#25354D",
+    "c2": "#0D1321",
+    "acc": "#76A9FA",
+    "icon": "mjd-terms",
+    "size": "101 ك.ب",
+    "ver": "1.0",
+    "shots": 0,
+    "live": true,
+    "featured": false,
+    "apk": "https://github.com/almajd2030/mjd-terms/releases/latest/download/mjd-terms-1.0.apk",
+    "about": [
+      "تطبيق لمراجعة مصطلحات التمريض باستخدام القصص والاختبارات.",
+      "جلسات تدريب تساعدك على تثبيت المصطلحات ومتابعة تقدمك."
+    ]
+  },
+  {
+    "slug": "mjd-maps",
+    "name": "خرائط المجد",
+    "tag": "خريطة للرادارات والارتكازات الأمنية",
+    "cat": "أدوات",
+    "c1": "#243D45",
+    "c2": "#0A1116",
+    "acc": "#D8955B",
+    "icon": "mjd-maps",
+    "size": "148 ك.ب",
+    "ver": "1.0",
+    "shots": 0,
+    "live": true,
+    "featured": false,
+    "apk": "https://github.com/almajd2030/mjd-maps/releases/download/apk-19/almajd-maps.apk",
+    "about": [
+      "خريطة لعرض مواقع الرادارات ونقاط الارتكاز الأمني.",
+      "التطبيق يتضمن خصائص للاستخدام مع الاتصال الضعيف أو دون اتصال."
+    ]
+  },
+  {
+    "slug": "mizan-law",
+    "name": "ميزان | القانون المصري",
+    "tag": "ابحث في مواد القانون المصري",
+    "cat": "قانون",
+    "c1": "#3C2D22",
+    "c2": "#100B08",
+    "acc": "#C8955D",
+    "icon": "mizan-law",
+    "size": "20 ك.ب",
+    "ver": "1.0",
+    "shots": 0,
+    "live": true,
+    "featured": false,
+    "apk": "https://github.com/almajd2030/mizan-law/releases/download/v1.0/mizan-1.0.apk",
+    "about": [
+      "أداة للبحث في مواد القانون المصري ومراجعة المستندات.",
+      "مساعد للبحث والمراجعة، وليس رأيًا قانونيًا."
+    ]
+  },
+  {
+    "slug": "mjd-spa",
+    "name": "MJD SPA",
+    "tag": "مستحضرات تجميل ومستلزمات صالونات",
+    "cat": "تجارة",
+    "c1": "#3B4A1C",
+    "c2": "#0E1208",
+    "acc": "#C6D46E",
+    "icon": "mjd-spa",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 2,
+    "live": true,
+    "featured": true,
+    "about": [
+      "منتجات العناية بأسعار السوق العماني، بأحجام لكل منتج وسعر لكل حجم. توصيل لكل عُمان، وطلب من غير حساب.",
+      "الطلب بيتم من غير حساب: تختار، تدخل بياناتك، وتستلم. واللوحة بتخليك تبدّل سعر أو تضيف صنف في ثانية."
+    ]
+  },
+  {
+    "slug": "mjd-book",
+    "name": "MJD BOOK",
+    "tag": "مجتمع طلبة مركز المجد",
+    "cat": "تمريض",
+    "c1": "#245A4E",
+    "c2": "#0A1512",
+    "acc": "#5FBF9F",
+    "icon": "mjd-book",
+    "size": "1.6 م.ب",
+    "ver": "2.1",
+    "shots": 1,
+    "live": true,
+    "featured": true,
+    "apk": "mjd-book-2.1.apk",
+    "about": [
+      "مجتمع واحد لكل طلبة المركز: منشورات وإعلانات، وكورسات مقسّمة على التخصصات — التمريض، اللغات، الـAI، وفن الريزون.",
+      "كل كورس فيه ملفاته ومنشوراته، والكتاب المصوّر للمراجعة موجود جوه كورسات التمريض."
+    ]
+  },
+  {
+    "slug": "mjd-islam",
+    "name": "الإسلام مع المجد",
+    "tag": "قرآن وأذكار ومواقيت صلاة",
+    "cat": "دين",
+    "c1": "#1C5A3C",
+    "c2": "#08150E",
+    "acc": "#4FD79A",
+    "icon": "mjd-islam",
+    "size": "57 ك.ب",
+    "ver": "1.0",
+    "shots": 2,
+    "live": true,
+    "featured": true,
+    "about": [
+      "المصحف كامل، تلاوات بأصوات مختارة، مواقيت الصلاة على موقعك، وأذكار الصباح والمساء.",
+      "وفيه وضع التسميع اللي بيسمعك وانت بتراجع، وجزء للأحاديث."
+    ]
+  },
+  {
+    "slug": "wanis",
+    "name": "ونيس",
+    "tag": "رفيق هادي ليومك",
+    "cat": "أدوات",
+    "c1": "#0F3D33",
+    "c2": "#04090B",
+    "acc": "#7BE8C2",
+    "icon": "wanis",
+    "size": "141 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "featured": true,
+    "about": [
+      "مش تطبيق كلام عن الصحة النفسية — ست شاشات بتستخدمها بإيدك: سؤال عن اللي مضايقك، تمرين تنفّس بمؤقت وصوت، وخط زمني للي بتحسّه.",
+      "مفيش تسجيل ولا إيميل ولا بيانات بتطلع من موبايلك، وأرقام الطوارئ جوه التطبيق."
+    ]
+  },
+  {
+    "slug": "mjd-radio",
+    "name": "MJD راديو",
+    "tag": "راديو كل دول العالم",
+    "cat": "ترفيه",
+    "c1": "#1B2A5A",
+    "c2": "#0A0C18",
+    "acc": "#7FA6FF",
+    "icon": "mjd-radio",
+    "size": "133 ك.ب",
+    "ver": "1.0",
+    "shots": 2,
+    "live": true,
+    "about": [
+      "راديو بيجمع محطات كل دول العالم في مكان واحد، مقسّمة بالدولة وبعدد المحطات.",
+      "فيه خريطة بتتنقل منها، ومفضلة، ومؤقت نوم، والتطبيق بيفضل شغال وانت بتستخدم غيره."
+    ]
+  },
+  {
+    "slug": "mjd-tv",
+    "name": "تليفزيون المجد",
+    "tag": "قنوات العالم في جيبك",
+    "cat": "ترفيه",
+    "c1": "#4A1F1A",
+    "c2": "#14090A",
+    "acc": "#FF8A6B",
+    "icon": "mjd-tv",
+    "size": "57 ك.ب",
+    "ver": "1.0",
+    "shots": 2,
+    "live": true,
+    "about": [
+      "قنوات العالم كلها — عربية وأجنبية — مقسّمة بالدولة، وكل قناة متجرّبة قبل ما تتحط.",
+      "بتتنقل بين القنوات زي التليفزيون، والتطبيق بيفتح على آخر قناة كنت عليها. ملاحظة: الصوت بيشتغل والتطبيق قدامك بس — مفيش تشغيل في الخلفية."
+    ]
+  },
+  {
+    "slug": "mjd-up",
+    "name": "MJD Up",
+    "tag": "رسائل ومكالمات بلا حدود",
+    "cat": "أدوات",
+    "c1": "#3B2A8C",
+    "c2": "#0A0A18",
+    "acc": "#9C8CFF",
+    "icon": "mjd-up",
+    "size": "65 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "رسائل ومكالمات صوت وفيديو بين أي شبكتين وأي بلدين، من غير ما تحتاج نفس الواي فاي.",
+      "جروبات، ودعوة بالرقم، وإشعارات فيها زرار رد ورفض من غير ما تفتح التطبيق."
+    ]
+  },
+  {
+    "slug": "mjd-rajli",
+    "name": "MJD راجعلي",
+    "tag": "أكواد خصم وعروض",
+    "cat": "تجارة",
+    "c1": "#4A1A22",
+    "c2": "#12070A",
+    "acc": "#FF7A9C",
+    "icon": "mjd-rajli",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 2,
+    "live": true,
+    "about": [
+      "كل كود خصم بيتجرّب قبل ما ينزل على المنصة، فمش هتضيّع وقتك في كود مش شغال.",
+      "عروض بدول ولغات مختلفة، وبحث بالمتجر اللي بتشتري منه."
+    ]
+  },
+  {
+    "slug": "mjd-menu",
+    "name": "MJD MENU",
+    "tag": "منيو إلكتروني بكود QR",
+    "cat": "تجارة",
+    "c1": "#4A0F22",
+    "c2": "#13060A",
+    "acc": "#FF5C8A",
+    "icon": "mjd-menu",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 2,
+    "live": true,
+    "about": [
+      "بدل المنيو الورقي: كود QR واحد على كل ترابيزة، والعميل بيشوف المنيو بألوان المطعم.",
+      "تبدّل صنف أو سعر أو تضيف عرض، والتغيير بيظهر على طول من غير طباعة ولا تطبيق جديد."
+    ]
+  },
+  {
+    "slug": "mjd-trendup",
+    "name": "MJD Trend Up",
+    "tag": "دروبشيبينج متعدد الأسواق",
+    "cat": "تجارة",
+    "c1": "#123B2A",
+    "c2": "#05100A",
+    "acc": "#4ADE80",
+    "icon": "mjd-trendup",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 2,
+    "live": true,
+    "about": [
+      "بتختار من كتالوج منتجات جاهز، بتحدّد سعر البيع بتاعك، والمنصة بتتولى الطلب والتوصيل.",
+      "أدوار مختلفة للتاجر والمورد والإدارة، وأسواق بدول متعددة."
+    ]
+  },
+  {
+    "slug": "yamagd",
+    "name": "يا مجد",
+    "tag": "مساعد صوتي في عربيتك",
+    "cat": "أدوات",
+    "c1": "#2A2350",
+    "c2": "#0A0814",
+    "acc": "#A78BFA",
+    "icon": "yamagd",
+    "size": "6.4 م.ب",
+    "ver": "1.0",
+    "shots": 0,
+    "live": true,
+    "about": [
+      "مساعد بيسمع كلامك بالعربي ويرد عليك بالصوت، وشغال أوفلاين على شاشة العربية.",
+      "ينفّذ: اتصل بـ، ابعت واتساب لـ، وديني مكان، شغّل موسيقى، افتح تطبيق."
+    ]
+  },
+  {
+    "slug": "xstore",
+    "name": "X Store",
+    "tag": "متجر ملابس أطفال",
+    "cat": "تجارة",
+    "c1": "#4A3413",
+    "c2": "#120C05",
+    "acc": "#FBBF24",
+    "icon": "xstore",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 0,
+    "live": true,
+    "about": [
+      "متجر لمحل ملابس أطفال: أطقم مصوّرة، دليل مقاسات، وأسعار واضحة.",
+      "الطلب بيوصل للمحل ويكمّل على واتساب — من غير حساب ولا تسجيل."
+    ]
+  },
+  {
+    "slug": "mjd-wa3y",
+    "name": "MJD وعي",
+    "tag": "منصة وعي للصحة النفسية",
+    "cat": "أدوات",
+    "c1": "#1D3B4A",
+    "c2": "#070F14",
+    "acc": "#6FD3E8",
+    "icon": "mjd-wa3y",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "منصة للصحة النفسية: محتوى، جلسات، وأدوات بتساعدك تفهم اللي جواك.",
+      "التطبيق بيحمّل المنصة من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."
+    ]
+  },
+  {
+    "slug": "mjd-nafsiaty",
+    "name": "MJD نفسيتي",
+    "tag": "جلسات ومساحة آمنة",
+    "cat": "أدوات",
+    "c1": "#2B1D4A",
+    "c2": "#0B0714",
+    "acc": "#B79CFF",
+    "icon": "mjd-nafsiaty",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "منصة نفسيتي: مساحة آمنة للكلام، ومواعيد جلسات، ومحتوى بيساعدك تكمل.",
+      "التطبيق بيحمّل المنصة من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."
+    ]
+  },
+  {
+    "slug": "mjd-ibdaat",
+    "name": "MJD إبداعات",
+    "tag": "منصة تدريب إلكتروني",
+    "cat": "أدوات",
+    "c1": "#123A4A",
+    "c2": "#05121A",
+    "acc": "#4FC3F7",
+    "icon": "mjd-ibdaat",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "منصة تدريب إلكتروني في سلطنة عُمان: كورسات ومسارات وشهادات.",
+      "التطبيق بيحمّل المنصة من النت، فأي تحديث في الكورسات بيظهر من غير نسخة جديدة."
+    ]
+  },
+  {
+    "slug": "mjd-siteslaw",
+    "name": "MJD SITES — LAW",
+    "tag": "موقع مكتب محاماة",
+    "cat": "تجارة",
+    "c1": "#3A2A1A",
+    "c2": "#120C06",
+    "acc": "#D9B26A",
+    "icon": "mjd-siteslaw",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "موقع مكتب الراية للمحاماة والاستشارات القانونية — مسقط، سلطنة عُمان، جوه تطبيق.",
+      "التطبيق بيحمّل الموقع من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."
+    ]
+  },
+  {
+    "slug": "mjd-sitesedu",
+    "name": "MJD SITES — EDU",
+    "tag": "موقع مركز تعليمي",
+    "cat": "تجارة",
+    "c1": "#1A3A2A",
+    "c2": "#06120C",
+    "acc": "#7FD9A6",
+    "icon": "mjd-sitesedu",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "موقع مركز أفق للاستشارات التعليمية — القرم، مسقط، جوه تطبيق.",
+      "التطبيق بيحمّل الموقع من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."
+    ]
+  },
+  {
+    "slug": "mjd-sitesclinic",
+    "name": "MJD SITES — CLINIC",
+    "tag": "موقع عيادة طبية",
+    "cat": "تجارة",
+    "c1": "#1A2A3A",
+    "c2": "#060C12",
+    "acc": "#7FB8D9",
+    "icon": "mjd-sitesclinic",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "موقع عيادة ديمة الطبية — الحيل، مسقط، جوه تطبيق.",
+      "التطبيق بيحمّل الموقع من النت، فأي تحديث في المحتوى بيظهر من غير نسخة جديدة."
+    ]
+  },
+  {
+    "slug": "mjd-horeca",
+    "name": "MJD HORECA",
+    "tag": "دليل موردي المطاعم",
+    "cat": "تجارة",
+    "c1": "#3A1A2A",
+    "c2": "#120610",
+    "acc": "#F08AB0",
+    "icon": "mjd-horeca",
+    "size": "422 ك.ب",
+    "ver": "1.0",
+    "shots": 1,
+    "live": true,
+    "about": [
+      "دليل موردي المطاعم والكافيهات في عُمان: موردين، فئات، وأرقام تواصل.",
+      "التطبيق بيحمّل الدليل من النت، فأي تحديث بيظهر من غير نسخة جديدة."
+    ]
+  }
 ];
-
-const CATS = ['الكل','تمريض','دين','ترفيه','أدوات','تجارة'];
+const CATS = ['الكل','تمريض','قانون','دين','ترفيه','أدوات','تجارة'];
 const featured = APPS.filter(a=>a.featured);
 const view = document.getElementById('view');
 const toastEl = document.getElementById('toast');
@@ -448,7 +831,7 @@ function toast(msg){
 function download(a){
   if(!a.live){ toast('التطبيق لسه مش جاهز للتنزيل'); return; }
   const link = document.createElement('a');
-  link.href = APK(a); link.download = FILE(a); link.rel='noopener';
+  link.href = APK(a); link.download = FILE(a).split('/').pop(); link.rel='noopener';
   document.body.appendChild(link); link.click(); link.remove();
   toast('بننزّل ' + a.name + '…');
 }
@@ -774,7 +1157,10 @@ const RUN_URL = {
   "mjd-sitesedu":"https://mjd-sites-edu.pages.dev/",
   "mjd-sitesclinic":"https://mjd-sites-clinic.pages.dev/",
   "mjd-horeca":"https://mjd-horeca.pages.dev/",
-  "xstore":"https://files.instinct.com/uh2osxojw72k-x-store-kids-clothing-store"
+  "xstore":"https://files.instinct.com/uh2osxojw72k-x-store-kids-clothing-store",
+  "mjd-terms":"https://almajd2030.github.io/mjd-terms/",
+  "mjd-maps":"https://almajd2030.github.io/mjd-maps/",
+  "mizan-law":"https://almajd2030.github.io/mizan-law/"
 };
 /* تطبيقات بتمنع إنها تتحمّل جوه إطار — بتفتح جوه التطبيق نفسه بنفس الشاشة */
 const RUN_TOP = {};
@@ -833,7 +1219,7 @@ document.addEventListener('click', e=>{
   if(dl){
     e.preventDefault(); e.stopPropagation();
     const a = APPS.find(x=>x.slug===dl.dataset.dl);
-    if(a){ const f = a.apk || (a.slug + '-1.0.apk'); location.href = 'https://github.com/almajd2030/mjd-store/releases/download/v1.1/' + f; }
+    if(a){ location.href = APK(a); }
     return;
   }
   const go = e.target.closest('[data-go]');

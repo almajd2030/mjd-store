@@ -1,7 +1,8 @@
-const CACHE = 'mjd-store-v1';
+const CACHE = 'mjd-store-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
-  'icons/store.png', 'icons/store-192.png',
+  'icons/store.png', 'icons/store-192.png', 'icons/mjd-store.png',
+  'icons/mjd-terms.png','icons/mjd-maps.png','icons/mizan-law.png',
   'icons/mjd-spa.png','icons/mjd-book.png','icons/mjd-islam.png','icons/wanis.png',
   'icons/mjd-radio.png','icons/mjd-tv.png','icons/mjd-up.png','icons/mjd-rajli.png',
   'icons/mjd-menu.png','icons/mjd-trendup.png','icons/yamagd.png','icons/xstore.png',
