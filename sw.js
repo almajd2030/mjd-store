@@ -1,4 +1,4 @@
-const CACHE = 'mjd-store-v2';
+const CACHE = 'mjd-store-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'icons/store.png', 'icons/store-192.png', 'icons/mjd-store.png',
